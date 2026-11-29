@@ -2,7 +2,6 @@
 #define SWEET_STRINGS_H
 
 #include <assert.h>
-#include <cstdint>
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -46,7 +45,7 @@ static inline uint32_t sstring_len(const sstring* s);
 static inline uint32_t sstring_cap(const sstring* s);
 
 // Returns a cstring for libc interop
-static inline const char* sstring_cstr(sstring* s, char c);
+static inline const char* sstring_cstr(sstring* s);
 
 // Get a character at the specified index.
 static inline char sstring_get(const sstring* s, uint32_t i);
@@ -133,6 +132,7 @@ sstring_del(sstring* s) {
     if (s->data) {
         free(s->data);
     }
+    s->data = NULL;
     s->len = 0;
     s->cap = 0;
 }
@@ -141,7 +141,9 @@ sstring_del(sstring* s) {
 static inline void
 sstring_reserve(sstring* s, uint32_t c) {
 	assert(s && "SweetStrings: NULL string");
-
+    
+    c = c < 16 ? 16: c;
+    
     if (s->cap >= c) return;
     char* data = (char*) realloc(s->data, c);
 
