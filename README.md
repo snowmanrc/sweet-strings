@@ -12,44 +12,141 @@ Sweet Strings is a header-only string library aimed for ease of use and performa
 
 Since its a header-only library, you can simply install the `sweetstrings.h` file present at the root of the repository and place it inside your project.
 
-## Usage
+## Documentation
 
 The main type is `sstring`.
 
-Declare a string using:
+### *new*
+Creates a string from a const char array.
 ```c
-sstring s = sstring_new("Hello World!");
-```
-or if you want to intialize a string with a specific length:
-```c
-sstring s = sstring_create(100);
+sstring s = sstring_new("Hello World");
 ```
 
-> [!NOTE]
-> `sstring`, by default, allocates its buffer on the heap!
-
-`sstring` is not null-terminated. To get a null-terminated libc compatible string. Use:
+### *newl*
+Creates a string from a const char array and its length. Only the first `l` characters are copied.
 ```c
-const char* c = sstring_cstr(&s);
+sstring s = sstring_newl("Hello", 5); // "Hello"
+```
+> [!TIP] Useful when the length of the string is known. More performant then `new`
+
+### *copy*
+Creates an independent copy of a string. The copy has its own buffer.
+```c
+sstring a = sstring_new("Hello");
+sstring b = sstring_copy(&a);
 ```
 
-When done with using the string, delete it by using:
+### *del*
+Deletes a string and frees its resources.
 ```c
+sstring s = sstring_new("Hello");
 sstring_del(&s);
 ```
 
-## Supported Methods
+### *reserve*
+Reserves capacity for the string buffer. Only grows the buffer if the requested capacity is greater than the current capacity.
+```c
+sstring s = sstring_new("Hello");
+sstring_reserve(&s, 256);
+```
 
-+ new
-+ create
-+ del
-+ reserve
-+ resize
-+ len
-+ cap
-+ cstr
-+ get
-+ set
-+ clear
-+ fill
-+ isempty
+### *resize*
+Resizes the string to the given length. The buffer (and capacity) grows if needed.
+```c
+sstring s = sstring_new("Hello World");
+sstring_resize(&s, 5); // "Hello"
+```
+
+### *len*
+Returns the length of the string.
+```c
+sstring s = sstring_new("Hello");
+uint32_t n = sstring_len(&s); // 5
+```
+
+### *cap*
+Returns the capacity of the string buffer.
+```c
+sstring s = sstring_new("Hello");
+uint32_t c = sstring_cap(&s);
+```
+
+### *cstr*
+Returns a null-terminated C string for libc interop.
+```c
+sstring s = sstring_new("Hello");
+printf("%s\n", sstring_cstr(&s));
+```
+
+### *get*
+Gets the character at the specified index.
+```c
+sstring s = sstring_new("Hello");
+char c = sstring_get(&s, 1); // 'e'
+```
+
+### *set*
+Sets the character at the specified index.
+```c
+sstring s = sstring_new("Hello");
+sstring_set(&s, 0, 'J'); // "Jello"
+```
+
+### *push*
+Pushes a character to the end of the string.
+```c
+sstring s = sstring_new("Hello");
+sstring_push(&s, '!'); // "Hello!"
+```
+
+### *pop*
+Removes the last character from the string and returns it.
+```c
+sstring s = sstring_new("Hello");
+char c = sstring_pop(&s); // 'o', s is now "Hell"
+```
+
+### *append*
+Appends another string to the end.
+```c
+sstring a = sstring_new("Hello ");
+sstring b = sstring_new("World");
+sstring_append(&a, &b); // "Hello World"
+```
+
+### *appendc*
+Appends a null-terminated C string to the end.
+```c
+sstring s = sstring_new("Hello ");
+sstring_appendc(&s, "World"); // "Hello World"
+```
+
+### *appendl*
+Appends the first `l` characters of a C string to the end. Faster than `appendc` when the length is already known.
+```c
+sstring s = sstring_new("Hello ");
+sstring_appendl(&s, "World!!!", 5); // "Hello World"
+```
+
+### *clear*
+Clears the string, resetting its length to 0. The capacity is kept.
+```c
+sstring s = sstring_new("Hello");
+sstring_clear(&s); // ""
+```
+
+### *fill*
+Fills the entire string with the specified character.
+```c
+sstring s = sstring_new("Hello");
+sstring_fill(&s, '-'); // "-----"
+```
+
+### *isempty*
+Checks whether the string is empty.
+```c
+sstring s = sstring_new("");
+if (sstring_isempty(&s)) {
+    // ...
+}
+```
