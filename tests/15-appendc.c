@@ -7,10 +7,10 @@
 #include "../sweetstrings.h"
 
 int main(void) {
-	sstring s = sstring_new("hello");
-	sstring_appendc(&s, ", world");
-	if (s.len != 12) return 1;
-	if (memcmp(s.data, "hello, world", 12) != 0) return 1;
+	sstring* s = sstring_newc("hello");
+	sstring_appendc(s, ", world");
+	if (s->len != 12) return 1;
+	if (memcmp(s->data, "hello, world", 12) != 0) return 1;
 	sstring_del(&s);
 	return 0;
 }

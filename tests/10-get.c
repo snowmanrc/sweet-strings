@@ -7,10 +7,10 @@
 #include "../sweetstrings.h"
 
 int main(void) {
-	sstring s = sstring_new("xyz");
-	if (sstring_get(&s, 0) != 'x') return 1;
-	if (sstring_get(&s, 1) != 'y') return 1;
-	if (sstring_get(&s, 2) != 'z') return 1;
+	sstring* s = sstring_newc("xyz");
+	if (sstring_get(s, 0) != 'x') return 1;
+	if (sstring_get(s, 1) != 'y') return 1;
+	if (sstring_get(s, 2) != 'z') return 1;
 	sstring_del(&s);
 	return 0;
 }

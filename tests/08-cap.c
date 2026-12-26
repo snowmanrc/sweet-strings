@@ -7,11 +7,11 @@
 #include "../sweetstrings.h"
 
 int main(void) {
-	sstring s = sstring_new("capacity");
-	if (sstring_cap(&s) != s.cap) return 1;
-	if (sstring_cap(&s) < sstring_len(&s)) return 1;
-	sstring_reserve(&s, 256);
-	if (sstring_cap(&s) < 256) return 1;
+	sstring* s = sstring_newc("capacity");
+	if (sstring_cap(s) != s->cap) return 1;
+	if (sstring_cap(s) < sstring_len(s)) return 1;
+	sstring_reserve(s, 256);
+	if (sstring_cap(s) < 256) return 1;
 	sstring_del(&s);
 	return 0;
 }

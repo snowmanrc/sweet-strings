@@ -7,12 +7,12 @@
 #include "../sweetstrings.h"
 
 int main(void) {
-	sstring s = sstring_new("");
-	if (!sstring_isempty(&s)) return 1;
-	sstring_push(&s, 'a');
-	if (sstring_isempty(&s)) return 1;
-	sstring_pop(&s);
-	if (!sstring_isempty(&s)) return 1;
+	sstring* s = sstring_newc("");
+	if (!sstring_isempty(s)) return 1;
+	sstring_push(s, 'a');
+	if (sstring_isempty(s)) return 1;
+	sstring_pop(s);
+	if (!sstring_isempty(s)) return 1;
 	sstring_del(&s);
 	return 0;
 }
